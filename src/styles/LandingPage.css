@@ -1,0 +1,72 @@
+body {
+  font-family: Arial, sans-serif;
+}
+
+.landing-page header {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 20px;
+  background-color: #333;
+  color: white;
+  align-items: center;
+}
+
+.landing-page header .logo {
+  font-size: 1.5em;
+  font-weight: bold;
+}
+
+.landing-page header .login-button {
+  background-color: #ff6600;
+  padding: 5px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+h1 {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.blogs-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 20px;
+}
+
+.blog-card {
+  border: 1px solid #ddd;
+  padding: 20px;
+  border-radius: 10px;
+  background-color: #f9f9f9;
+}
+
+.blog-card h2 {
+  margin: 0 0 10px 0;
+}
+
+.blog-info {
+  font-size: 0.9em;
+  color: #555;
+  margin-bottom: 10px;
+}
+
+.blog-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.blog-actions input {
+  flex: 1;
+  padding: 5px;
+}
+
+footer {
+  text-align: center;
+  margin-top: 40px;
+  padding: 20px;
+  background-color: #333;
+  color: white;
+}
