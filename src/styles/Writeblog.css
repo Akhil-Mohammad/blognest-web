@@ -1,0 +1,103 @@
+/* Container */
+.write-blog-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+  min-height: 100vh;
+  background: #f4f6f8;
+  font-family: "Poppins", sans-serif;
+}
+
+/* Card */
+.write-blog-card {
+  background: #fff;
+  padding: 30px;
+  width: 550px;
+  border-radius: 15px;
+  box-shadow: 0px 8px 30px rgba(0, 0, 0, 0.15);
+  transition: transform 0.2s ease-in-out;
+}
+
+.write-blog-card:hover {
+  transform: scale(1.02);
+}
+
+/* Title */
+.write-blog-title {
+  font-size: 26px;
+  font-weight: bold;
+  color: #333;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+/* Form */
+.write-blog-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* Input fields */
+.input-field,
+.textarea-field {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  font-size: 15px;
+  transition: all 0.3s ease-in-out;
+  background-color: #fafafa;
+}
+
+.input-field:focus,
+.textarea-field:focus {
+  border-color: #2575fc;
+  box-shadow: 0 0 8px rgba(37, 117, 252, 0.3);
+  background-color: #fff;
+}
+
+/* Textarea */
+.textarea-field {
+  min-height: 150px;
+  resize: vertical;
+}
+
+/* File input */
+.file-input-wrapper {
+  margin-top: 5px;
+}
+
+.file-input {
+  padding: 6px;
+  font-size: 15px;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  background-color: #f8f8f8;
+  cursor: pointer;
+}
+
+/* Button */
+.publish-btn {
+  padding: 12px;
+  background-color: #2575fc;
+  color: #fff;
+  font-size: 17px;
+  font-weight: bold;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.3s ease-in-out;
+}
+
+.publish-btn:hover {
+  background-color: #1a5ed9;
+}
+
+/* Responsive */
+@media (max-width: 650px) {
+  .write-blog-card {
+    width: 100%;
+  }
+}

@@ -1,21 +1,23 @@
 import React, { useEffect, useState } from "react";
-import axios from "axios";
-import '../styles/LandingPage.css';
-
+import { useNavigate } from "react-router-dom";
+import { getAllBlogs } from "../services/api"; 
+import Header from "./Header";
+import "../styles/LandingPage.css";
 
 function LandingPage() {
   const [blogs, setBlogs] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-  const [likes, setLikes] = useState({}); // keep track of likes per blog
+  const [likes, setLikes] = useState({});
+  const navigate = useNavigate();
 
   useEffect(() => {
-    axios.get("http://localhost:8088/blog")
-      .then(response => {
+    getAllBlogs()
+      .then((response) => {
         setBlogs(response.data);
         setLoading(false);
       })
-      .catch(err => {
+      .catch((err) => {
         console.error(err);
         setError("Failed to load blogs");
         setLoading(false);
@@ -23,9 +25,9 @@ function LandingPage() {
   }, []);
 
   const handleLike = (id) => {
-    setLikes(prev => ({
+    setLikes((prev) => ({
       ...prev,
-      [id]: prev[id] ? prev[id] + 1 : 1
+      [id]: prev[id] ? prev[id] + 1 : 1,
     }));
   };
 
@@ -34,26 +36,36 @@ function LandingPage() {
 
   return (
     <div className="landing-page">
-      <header>
+      {/* <header>
         <div className="logo">BlogNest</div>
-        <div className="login-button">Login</div>
-      </header>
+        <div className="login-button" onClick={() => navigate("/blog")}>
+          Write
+        </div>
+        <div className="login-button" onClick={() => navigate("/login")}>
+          Login
+        </div>
+      </header> */}
+      <Header />
 
       <h1>All Blogs</h1>
       <div className="blogs-container">
         {blogs.length === 0 ? (
           <p>No blogs found</p>
         ) : (
-          blogs.map(blog => (
+          blogs.map((blog) => (
             <div className="blog-card" key={blog.id}>
               <h2>{blog.title}</h2>
               <p>{blog.content}</p>
               <div className="blog-info">
-                <span>Posted by: <strong>{blog.user.userName}</strong></span>
+                <span>
+                  Posted by: <strong>{blog.user.userName}</strong>
+                </span>
                 <span> | Created at: {new Date(blog.created_at).toLocaleString()}</span>
               </div>
               <div className="blog-actions">
-                <button onClick={() => handleLike(blog.id)}>Like ({likes[blog.id] || 0})</button>
+                <button onClick={() => handleLike(blog.id)}>
+                  Like ({likes[blog.id] || 0})
+                </button>
                 <input type="text" placeholder="Add a comment..." />
                 <button>Comment</button>
               </div>
