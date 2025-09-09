@@ -2,6 +2,8 @@ import React from "react";
 import { useNavigate } from "react-router-dom";
 import { logoutUser } from "../services/api";
 import "../styles/LandingPage.css";
+import Profile from "./Profile";
+import { toast } from "react-toastify";
 
 function Header() {
   const navigate = useNavigate();
@@ -12,6 +14,7 @@ function Header() {
     try {
       if (!refreshToken) {
         localStorage.clear();
+        toast.info("Logged out  successfully");
         navigate("/");
         return;
       }
@@ -33,7 +36,7 @@ function Header() {
 
   const handleWriteClick = () => {
     if (!accessToken) {
-      alert("Please login to write a blog!");
+      toast.error("Please login to write a blog!");
       navigate("/login");
     } else {
       navigate("/blog");
@@ -49,14 +52,22 @@ function Header() {
           Write
         </button>
 
+        
+
         {accessToken ? (
+          <>
+           
           <button className="action-button logout" onClick={handleLogout}>
             Logout
           </button>
+          <Profile />
+          </>
         ) : (
           <button className="action-button" onClick={() => navigate("/login")}>
             Login
           </button>
+
+         
         )}
       </div>
     </header>

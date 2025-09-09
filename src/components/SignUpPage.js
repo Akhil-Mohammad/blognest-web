@@ -61,7 +61,10 @@
 import React, { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { signUpUser } from "../services/api";
-import "../styles/AuthPage.css"; // ✅ Same CSS for consistency
+import "../styles/AuthPage.css";
+import Footer from "./Footer";
+import Header from "./Header";
+import { toast } from "react-toastify";
 
 function SignUpPage() {
   const [userName, setUserName] = useState("");
@@ -75,14 +78,16 @@ function SignUpPage() {
     e.preventDefault();
     try {
       await signUpUser(userName, email, password);
-      alert("Sign up successful! Please login.");
+      toast.success("Sign up successful! Please login.");
       navigate("/login");
     } catch (err) {
-      setError("Sign up failed. Try again.");
+      toast.error("Sign up failed. Try again.");
     }
   };
 
   return (
+    <div className="page-container">
+      <Header />
     <div className="auth-page">
       <div className="auth-container">
         <h2 className="auth-title">Create an Account 🚀</h2>
@@ -127,6 +132,8 @@ function SignUpPage() {
           Already have an account? <Link to="/login">Login here</Link>
         </p>
       </div>
+    </div>
+    <Footer />
     </div>
   );
 }

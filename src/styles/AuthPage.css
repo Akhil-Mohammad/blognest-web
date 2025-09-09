@@ -1,9 +1,17 @@
 /* Page Background */
+
+.page-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
 .auth-page {
   display: flex;
+  flex: 1;
   justify-content: center;
   align-items: center;
-  min-height: 100vh;
+  padding: 20px;
   background: linear-gradient(135deg, #6a11cb, #2575fc);
   font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
 }
@@ -11,7 +19,7 @@
 /* Auth Container */
 .auth-container {
   background-color: white;
-  padding: 35px;
+  padding: 25px;
   border-radius: 15px;
   box-shadow: 0px 10px 25px rgba(0, 0, 0, 0.2);
   width: 380px;
@@ -48,6 +56,10 @@
 .auth-form input:focus {
   border-color: #6a11cb;
   box-shadow: 0 0 5px rgba(106, 17, 203, 0.5);
+}
+
+footer{
+  margin-top: auto;
 }
 
 /* Buttons */
@@ -129,4 +141,12 @@
 
 .eye-icon:hover {
   color: #000;
+}
+
+footer {
+  text-align: center;
+  padding: 12px 0;
+  width: 100%;
+  background-color: #333;
+  color: white;
 }

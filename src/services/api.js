@@ -1,37 +1,3 @@
-// // import axios from "axios";
-
-// // const BASE_URL = "http://localhost:8088";
-
-// // // Create axios instance
-// // const api = axios.create({
-// //   baseURL: BASE_URL,
-// //   headers: {
-// //     "Content-Type": "application/json",
-// //   },
-// // });
-
-// // /* -----------------------------
-// //    AUTHENTICATION APIs
-// // ----------------------------- */
-// export const loginUser = (email, password) => {
-//   return api.post("/api/auth/login", { email, password });
-// };
-
-// // export const signUpUser = (userName, email, password) => {
-// //   return api.post("/api/auth/signup", { userName, email, password });
-// // };
-
-// // /* -----------------------------
-// //    BLOG APIs
-// // ----------------------------- */
-// // export const getAllBlogs = () => {
-// //   return api.get("/blog");
-// // };
-
-// // export const writeBlog = (title,content,image) => {
-// //   return api.post("/blog", {title,content,image});
-// // };
-
 import axios from "axios";
 
 const BASE_URL = "http://localhost:8088";
@@ -44,20 +10,30 @@ const api = axios.create({
   },
 });
 
+
+
 // ✅ Request Interceptor → Attach Token ONLY for Protected APIs
 api.interceptors.request.use(
   (config) => {
-    // Attach token ONLY for writeBlog API
+    // Allow token only for writeBlog API
     if (config.url === "/blog" && config.method === "post") {
-      const accessToken = localStorage.getItem("accessToken");
-      if (accessToken) {
-        config.headers["Authorization"] = `Bearer ${accessToken}`;
+      // Get user object from localStorage
+      const userData = localStorage.getItem("user");
+
+      if (userData) {
+        const parsedUser = JSON.parse(userData); // Parse JSON
+        const accessToken = parsedUser?.accessToken;
+
+        if (accessToken) {
+          config.headers["Authorization"] = `Bearer ${accessToken}`;
+        }
       }
     }
     return config;
   },
   (error) => Promise.reject(error)
 );
+
 
 // ✅ Response Interceptor → Handle Token Expiration Automatically
 api.interceptors.response.use(
@@ -128,16 +104,7 @@ export const getAllBlogs = () => {
   return api.get("/blog"); // ✅ No token needed
 };
 
-// ✅ Protected API — Requires Access Token
-// export const writeBlog = (title, content, image) => {
-//   const user = JSON.parse(localStorage.getItem("user"));
-//   return api.post("/blog", {
-//     title,
-//     content,
-//     image,
-//     user: { id: user?.userId },
-//   });
-// };
+
 export const writeBlog = (formData) => {
   return api.post("/blog", formData, {
     headers: {
@@ -150,5 +117,7 @@ export const logoutUser = (refreshToken) => {
   return axios.post("http://localhost:8088/api/auth/logout", { refreshToken });
 };
 
+
+export const getUserById = (userId) => api.get(`/user/${userId}`);
 
 export default api;

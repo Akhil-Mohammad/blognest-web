@@ -35,16 +35,8 @@ function LandingPage() {
   if (error) return <div className="error">{error}</div>;
 
   return (
-    <div className="landing-page">
-      {/* <header>
-        <div className="logo">BlogNest</div>
-        <div className="login-button" onClick={() => navigate("/blog")}>
-          Write
-        </div>
-        <div className="login-button" onClick={() => navigate("/login")}>
-          Login
-        </div>
-      </header> */}
+    <div className="page-container">
+      
       <Header />
 
       <h1>All Blogs</h1>
